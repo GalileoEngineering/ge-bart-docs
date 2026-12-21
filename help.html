@@ -56,6 +56,8 @@
 <tr><td>STOP shows "Please PAUSE the race before stopping it"</td><td>Press PAUSE first, then STOP.</td></tr>
 <tr><td>The connection drops</td><td>Move the PC closer, try another Bluetooth adapter and update its driver: Bluetooth Low Energy on Windows depends on the adapter. Only one connection to the master is supported at a time.</td></tr>
 <tr><td>No sound</td><td>Check <em>Enable Sound Effects</em> in Settings and the Windows audio output.</td></tr>
+<tr><td>The lap counter shows 0 (or 1) after the first crossing</td><td>This depends on <em>Ignore First Lap</em>: ticked, the first crossing counts as 0 laps; not ticked, as lap 1. Change it before pressing START.</td></tr>
+<tr><td>FS in red on a lane</td><td>The lane crossed the line during the start countdown (false start mode). Press CLEAR to remove the flag.</td></tr>
 <tr><td>Some laps do not count for best lap</td><td>Check <em>Minimum Valid Lap Time</em> and <em>Ignore First Lap</em> in Settings.</td></tr></tbody></table>
       </section>
       <section id="logs" class="doc-section">
@@ -71,6 +73,11 @@
       </section>
       <section id="releases" class="doc-section">
         <h2>Release notes</h2>
+<h3>Version 1.5.0 (21 December 2026)</h3>
+<ul><li><strong>False Start Mode</strong> (Settings, off by default, requires the countdown): START is sent to the master immediately, the 3-second countdown stays on screen, crossings with master time under 3 seconds are marked <strong>FS</strong> in red, and the race time starts from the first valid crossing.</li>
+<li>Larger lap counter in the Race tab.</li>
+<li>The About window now shows the correct version.</li>
+<li>With False Start Mode on, <em>Ignore First Lap</em> is forced on and cannot be changed.</li></ul>
 <h3>Version 1.4.3 (4 September 2026)</h3>
 <ul><li>Lap races can end when the first competitor or all active competitors finish.</li>
 <li>Finish gap to the winner is shown.</li>

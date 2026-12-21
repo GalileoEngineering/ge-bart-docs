@@ -78,11 +78,21 @@
 <p>Enable only the units that are physically connected, and choose 2 or 4 lanes for each. The master is always the first unit. Slave units (1&ndash;3) add their lanes after the master's. <strong>The total cannot exceed 8 lanes</strong>: if no lanes are left, reduce another unit to 2 lanes or disable it. The <em>Connection Status</em> column shows whether each unit is connected.</p>
 <div class="figure-card"><img src="assets/images/06-settings-lanes.png" alt="Lane configuration"><div class="figure-caption">Master with 4 lanes and slave 1 enabled, both connected.</div></div>
 <h3>Rules &amp; options</h3>
-<div class="figure-card"><img src="assets/images/06-settings-rules.png" alt="Rules and options"><div class="figure-caption">Rules and options.</div></div>
+<div class="figure-card"><img src="assets/images/06-settings-rules.png" alt="Rules and options"><div class="figure-caption">Rules and options (screenshot of version 1.4: version 1.5 adds the False Start Mode option below Ignore First Lap).</div></div>
 <ul><li><strong>Enable Sound Effects</strong>: audio for countdown, go, stop and laps.</li>
 <li><strong>Enable Start / Resume Countdown</strong>: a 3-2-1 countdown before the race starts or resumes.</li>
-<li><strong>Ignore First Lap (Rolling Start)</strong>: the first crossing of each lane is not counted as a lap time or best lap.</li>
+<li><strong>Ignore First Lap (Rolling Start)</strong>: decides how the <em>first crossing</em> of each lane is counted. The first crossing is never used for best lap and never plays the lap sound. <em>Ticked</em>: it counts as 0 laps, so the lap counter starts from the second crossing. <em>Not ticked</em>: it counts as lap 1 and shows the time elapsed from the start. The option is read at the first crossing of each race, so change it <strong>before pressing START</strong>.</li>
+<li><strong>False Start Mode</strong> (version 1.5, off by default): see <a href="#false-start">False start mode</a> below. It requires the start countdown; if you untick the countdown, False Start Mode is unticked and greyed out.</li>
 <li><strong>Minimum Valid Lap Time</strong> (default 3000 ms): laps shorter than this are not taken as valid laps. Tick <em>Disable</em> to turn the check off.</li></ul>
+<h3 id="false-start">False start mode (version 1.5)</h3>
+<p>Use it when cars are powered and ready on the grid and a car leaving during the countdown must be reported. Tick <strong>False Start Mode (START sent immediately, race time from first lap)</strong> in <em>Rules &amp; options</em> (it needs <em>Enable Start / Resume Countdown</em>), then press <em>APPLY SETTINGS</em>.</p>
+<ul><li>When you press <strong>START</strong>, the start command goes to the master <strong>immediately</strong> so the cars are powered, while the 3-2-1 countdown (fixed 3 seconds) keeps running on screen. The race clock stays at zero.</li>
+<li>A crossing whose <strong>master time is below 3 seconds</strong> is a <strong>false start</strong>. The decision uses the master's own time, not the arrival time of the Bluetooth packet, so Bluetooth delays do not matter, and a packet that arrives late after GO is still recognised.</li>
+<li>The lane shows a red <strong>FS</strong> under the LAPS label. The crossing is not counted as a lap. The Terminal shows <code>FALSE START | LANE n</code> and the race result file contains <code>FALSE START lane n</code>. The FS flag stays until CLEAR; the software applies no penalty and does not stop the race.</li>
+<li>After the countdown, the <strong>first valid crossing of any lane</strong> sets the race time zero: the clock starts there and the Terminal shows <code>Race time zero set by LANE n</code>.</li>
+<li>The first valid crossing of each lane is only its reference point: it has no lap time, plays no sound and does not count for best lap. Each lap is the difference between two crossings, so the first real lap is measured from the second crossing. A lane that made a false start stays flagged FS, but its <strong>first crossing after GO counts as lap 1</strong> (it is not ignored), and the time of that lap is measured from the FS crossing, using the master time.</li>
+<li>In this mode <strong>Ignore First Lap is always on</strong>: when you tick False Start Mode the option is ticked automatically and cannot be changed, because the first valid crossing of each lane is only a reference point and counts as 0 laps (except for a lane with FS, see above).</li>
+<li>False start mode applies to START only, not to RESUME. If you stop or clear during the countdown, the START button returns to normal without GO.</li></ul>
 <h3>Custom sounds</h3>
 <div class="figure-card"><img src="assets/images/06-settings-sounds.png" alt="Custom sounds"><div class="figure-caption">Default sounds are used until you choose your own.</div></div>
 <p>For each event (Countdown, Go, Stop, Lap, Best Lap, Best Overall) press <strong>Choose File</strong> to pick your own <code>.wav</code> file (maximum 10 seconds), or <strong>Default</strong> to go back to the built-in sound. <strong>Restore All Defaults</strong> resets all six.</p>
@@ -99,7 +109,7 @@
 <div class="figure-card"><img src="assets/images/07a-race-ready.png" alt="Race tab ready"><div class="figure-caption">Ready to start: status STOPPED, all counters at zero. Screenshots show the application with simulated demonstration data.</div></div>
 <h3>How to read the screen</h3>
 <ul><li><strong>Lane panel</strong>, top row: lane number in the lane colour, position (1st, 2nd&hellip;) and <strong>LAST</strong>, the last lap time.</li>
-<li>Second row: <strong>LAPS</strong> (lap count, with small arrows to correct it by hand), <strong>Best</strong> and <strong>2nd</strong> (best and second-best lap).</li>
+<li>Second row: <strong>LAPS</strong> (lap count, shown in large digits since version 1.5, with small arrows to correct it by hand; <strong>FS</strong> in red marks a false start), <strong>Best</strong> and <strong>2nd</strong> (best and second-best lap).</li>
 <li>Bottom: <strong>LAST 6</strong>, the last six laps.</li>
 <li>The panel border flashes at every new lap. Ranking is by laps (more is better) and then by race time.</li>
 <li><strong>Header</strong>: <em>TIME REMAINING</em> (or <em>LAPS REMAINING</em> in a lap-limit race), status (STOPPED / RUNNING / PAUSED), <em>ELAPSED TIME</em> and the race duration (or target laps).</li></ul>
