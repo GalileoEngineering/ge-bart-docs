@@ -3,15 +3,25 @@ Usage: python make_screenshots.py <path to GE_PyChrono project> <output folder>
 Uses the Qt offscreen platform. Nothing is sent to any device."""
 import sys, os, random, traceback
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
+if sys.platform == "win32":
+    os.environ.setdefault("QT_QPA_FONTDIR", r"C:\Windows\Fonts")   # offscreen needs a font folder on Windows
 proj, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
 os.chdir(out)                       # logs/config created here, not in the project
 sys.path.insert(0, proj)
-from PySide6.QtWidgets import QApplication, QCheckBox
+from PySide6.QtWidgets import QApplication, QCheckBox, QMenu
 from PySide6.QtCore import QPoint
 from PIL import Image
 sys.argv = ["x"]
 import src.main as m
+# Use a clean configuration: never read or write the real logs/config of the project
+import src.gui.settings_tab as _stm
+_stm.LOG_DIR = out; _stm.CONFIG_FILE = os.path.join(out, "config.json"); _stm.CUSTOM_AUDIO_DIR = os.path.join(out, "custom_audio")
+try:
+    import src.gui.terminal_tab as _ttm
+    for _n in ("LOG_DIR", "LOGS_DIR"):
+        if hasattr(_ttm, _n): setattr(_ttm, _n, out)
+except Exception: pass
 app = QApplication(sys.argv); app.setStyle("Fusion"); app.setPalette(m.build_dark_palette())
 from src.gui.main_window import MainWindow
 from src.gui.bt_dialog import BluetoothDialog
@@ -30,7 +40,8 @@ random.seed(5)
 
 safe("start", lambda: (w.tabs.setCurrentIndex(idx("Race")), grab(w, "01-start.png")))
 def menu():
-    mn = w.menuBar().actions()[0].menu(); mn.popup(w.mapToGlobal(QPoint(10, 30))); P()
+    mn = QMenu(w); mn.addAction(w.action_connect); mn.addAction(w.action_disconnect)
+    mn.popup(w.mapToGlobal(QPoint(12, 34))); P()
     mn.grab().save(O + "_menu.png"); mn.hide()
 safe("menu", menu)
 def scan(filt, title, header, f_all, f_filtered, devs):
@@ -45,7 +56,7 @@ def scan(filt, title, header, f_all, f_filtered, devs):
 devs = [("BART_MASTER","AA:BB:CC:00:00:01",-48),("BART_SLAVE1","AA:BB:CC:00:00:02",-63),("JBL Flip 5","AA:BB:CC:00:00:03",-71),("Galaxy Watch","AA:BB:CC:00:00:04",-80),("CONFIG_MODE","AA:BB:CC:00:00:05",-55)]
 safe("scan", lambda: scan(lambda n: bool(n) and (n.startswith("BART_") or n in {"BART_CONFIG","CONFIG_MODE"}), "Device Scanner", "Connect Device", "03b-scan-all.png", "03a-scan.png", devs))
 def connecting():
-    w.bt_name = "BART_MASTER"; w._connecting_label.setText("Connecting to BART_MASTER…")
+    w.bt_name = "BART_MASTER"; w._connecting_label.setText("Connecting to BART_MASTER\u2026")
     w.connecting_overlay.setGeometry(w.rect()); w.connecting_overlay.show(); w.connecting_overlay.raise_()
     grab(w, "04-connecting.png"); w.connecting_overlay.hide()
 safe("connecting", connecting)
@@ -104,7 +115,7 @@ def terminal():
     tt.log_ble("A5 90 01 6E", "TX", "START"); tt.log_race_command("Start / Resume race")
     for lane, lap, t, b, r in [(1,1,5.091,5.091,5.09),(2,1,4.924,4.924,5.02),(3,1,5.642,5.642,5.64),(1,2,5.040,5.040,10.13)]:
         tt.log_race_lap(lane, lap, t, b, r, lap)
-    tt.log_debug("ACK OP=0x01 → OK", "SUCCESS")
+    tt.log_debug("ACK OP=0x01 \u2192 OK", "SUCCESS")
     w.tabs.setCurrentIndex(idx("Terminal")); grab(w, "terminal.png")
 safe("terminal", terminal)
 for f in ("_menu.png",):
