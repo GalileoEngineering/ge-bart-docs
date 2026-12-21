@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Using BART - BART Race Timer - Galileo Engineering</title>
+  <meta name="description" content="BART Race Timer software documentation: installation, race control, settings, device configuration and downloads.">
+  <link rel="icon" href="assets/images/app_icon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="top-navbar">
+    <div class="brand-group">
+      <a href="index.html">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="brand-logo">
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-title">Galileo Engineering</div>
+          <div class="brand-subtitle">BART Race Timer Documentation</div>
+        </div>
+      </a>
+    </div>
+    <nav class="top-nav" aria-label="Site pages"><a href="index.html">Home</a><a href="use.html" class="active" aria-current="page">Using BART</a><a href="units.html">Setting up units</a><a href="help.html">Help & Releases</a></nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>Menu</span>
+    </button>
+  </header>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="docs-container">
+    <aside class="sidebar" id="docSidebar">
+      <div class="sidebar-mobile-header">
+        <span class="sidebar-mobile-title">Documentation Menu</span>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="sidebar-pages">
+        <div class="sidebar-section-title">Pages</div>
+        <ul class="sidebar-menu"><li><a href="index.html">Home</a></li><li><a href="use.html" class="active">Using BART</a></li><li><a href="units.html">Setting up units</a></li><li><a href="help.html">Help & Releases</a></li></ul>
+      </div>
+      <div class="sidebar-section-title">On this page</div>
+      <ul class="sidebar-menu sidebar-toc"><li><a href="#window">The main window</a></li><li><a href="#connect">1. Connect</a></li><li><a href="#settings">2. Set up the race</a></li><li><a href="#race">3. Run the race</a></li><li><a href="#after">4. After the race</a></li></ul>
+    </aside>
+    <main class="content">
+      <div class="doc-hero">
+        <h1>Using BART</h1>
+        <p class="lead">Everything from the first launch to the end of a race, screen by screen.</p>
+      </div>
+      <section id="window" class="doc-section">
+        <h2>The main window</h2>
+<p>When you open the application you see this window. The <strong>Race</strong> tab is dimmed and shows <em>Race Tab Not Available</em> because no master is connected yet.</p>
+<div class="figure-card"><img src="assets/images/01-start.png" alt="Main window at start"><div class="figure-caption">Main window before connecting. Screenshots show the application with simulated demonstration data.</div></div>
+<ul>
+<li><strong>Menu bar</strong> (top left): <em>Bluetooth</em> (Connect&hellip;, Disconnect) and <em>Info</em> (About BART).</li>
+<li><strong>Connection badge</strong> (below the menu): shows <em>Not Connected</em> or <em>Connected: &lt;device name&gt;</em>.</li>
+<li><strong>SLAVES dots</strong> (top right): one dot for each slave unit (1&ndash;3). Grey = not connected, green = connected.</li>
+<li><strong>Four tabs</strong>: <em>Race</em>, <em>Settings</em>, <em>Configuration</em>, <em>Terminal &amp; Log</em>.</li></ul>
+      </section>
+      <section id="connect" class="doc-section">
+        <h2>1. Connect to the master</h2>
+<p>Power on the BART master first. It must be within a few metres of the PC.</p>
+<div class="step"><h3>Step 1 &ndash; Open the Bluetooth menu</h3><p>Click <strong>Bluetooth</strong> in the menu bar and choose <strong>Connect&hellip;</strong>.</p><div class="figure-card"><img src="assets/images/02-menu.png" alt="Bluetooth menu"><div class="figure-caption">The Bluetooth menu with the Connect&hellip; and Disconnect commands.</div></div></div>
+<div class="step"><h3>Step 2 &ndash; Wait for the scan</h3><p>The <strong>Connect Device</strong> window opens and starts scanning. Nearby BART devices appear in the list, sorted by name, with their address and signal strength (RSSI): green is a strong signal, yellow medium, orange weak. The status line shows how many devices were found.</p><div class="figure-card"><img src="assets/images/03a-scan.png" alt="Device scanner"><div class="figure-caption">The scanner lists the BART devices found (names starting with BART_ and configuration devices).</div></div></div>
+<div class="step"><h3>Step 3 &ndash; Select your master and connect</h3><p>Click the device named <code>BART_&hellip;</code> that is your master, then press <strong>Connect</strong> (a double-click also works). Press <strong>Scan Again</strong> to repeat the search.</p><p>If your device is not in the list, tick <strong>Show all BLE devices</strong> to see every Bluetooth device in range, and check the power and distance of the master.</p><div class="figure-card"><img src="assets/images/03b-scan-all.png" alt="Scanner showing all devices"><div class="figure-caption">With <em>Show all BLE devices</em> ticked the list includes non-BART devices.</div></div></div>
+<div class="step"><h3>Step 4 &ndash; Wait for the connection</h3><p>A <strong>Connecting</strong> panel with a progress bar appears while the application connects to the device. It closes by itself.</p><div class="figure-card"><img src="assets/images/04-connecting.png" alt="Connecting"><div class="figure-caption">Connection in progress.</div></div></div>
+<div class="step"><h3>Step 5 &ndash; Check the connection</h3><p>When the connection is established the badge shows <strong>Connected: &lt;device name&gt;</strong>, the Race tab becomes active, and a green dot appears for every slave unit that the master sees.</p><div class="figure-card"><img src="assets/images/05-connected.png" alt="Connected"><div class="figure-caption">Connected to the master, with slave 1 connected (green dot).</div></div></div>
+<p>To disconnect choose <strong>Bluetooth &rarr; Disconnect</strong> and confirm. If the connection is lost the application tries to reconnect and writes what happens in the <a href="help.html#logs">Terminal &amp; Log</a> tab. Only one connection at a time is supported.</p>
+      </section>
+      <section id="settings" class="doc-section">
+        <h2>2. Set up the race</h2>
+<p>Open the <strong>Settings</strong> tab. The page scrolls; the sections are described below in the order they appear. <strong>Nothing is applied until you press APPLY SETTINGS</strong> at the bottom of the page.</p>
+<h3>Race control</h3>
+<p>Choose how the race ends.</p>
+<div class="figure-card"><img src="assets/images/06-settings-race.png" alt="Race control, time limit"><div class="figure-caption"><em>Time Limit</em>: set the duration in hours, minutes and seconds (default 5 minutes).</div></div>
+<div class="figure-card"><img src="assets/images/06-settings-race-laps.png" alt="Race control, lap limit"><div class="figure-caption"><em>Lap Limit</em>: set the target number of laps (1 to 5000) and the finish rule.</div></div>
+<ul><li><strong>One competitor completes the target</strong>: the race ends as soon as the first lane reaches the target.</li>
+<li><strong>All competitors complete the target</strong>: the race continues until every lane has finished. Each finisher is shown with the gap to the winner and its result is frozen at the target lap.</li></ul>
+<h3>Lane configuration</h3>
+<p>Enable only the units that are physically connected, and choose 2 or 4 lanes for each. The master is always the first unit. Slave units (1&ndash;3) add their lanes after the master's. <strong>The total cannot exceed 8 lanes</strong>: if no lanes are left, reduce another unit to 2 lanes or disable it. The <em>Connection Status</em> column shows whether each unit is connected.</p>
+<div class="figure-card"><img src="assets/images/06-settings-lanes.png" alt="Lane configuration"><div class="figure-caption">Master with 4 lanes and slave 1 enabled, both connected.</div></div>
+<h3>Rules &amp; options</h3>
+<div class="figure-card"><img src="assets/images/06-settings-rules.png" alt="Rules and options"><div class="figure-caption">Rules and options.</div></div>
+<ul><li><strong>Enable Sound Effects</strong>: audio for countdown, go, stop and laps.</li>
+<li><strong>Enable Start / Resume Countdown</strong>: a 3-2-1 countdown before the race starts or resumes.</li>
+<li><strong>Ignore First Lap (Rolling Start)</strong>: the first crossing of each lane is not counted as a lap time or best lap.</li>
+<li><strong>Minimum Valid Lap Time</strong> (default 3000 ms): laps shorter than this are not taken as valid laps. Tick <em>Disable</em> to turn the check off.</li></ul>
+<h3>Custom sounds</h3>
+<div class="figure-card"><img src="assets/images/06-settings-sounds.png" alt="Custom sounds"><div class="figure-caption">Default sounds are used until you choose your own.</div></div>
+<p>For each event (Countdown, Go, Stop, Lap, Best Lap, Best Overall) press <strong>Choose File</strong> to pick your own <code>.wav</code> file (maximum 10 seconds), or <strong>Default</strong> to go back to the built-in sound. <strong>Restore All Defaults</strong> resets all six.</p>
+<h3>Appearance</h3>
+<div class="figure-card"><img src="assets/images/06-settings-appearance.png" alt="Appearance"><div class="figure-caption">Background theme and lane colours.</div></div>
+<p>Choose the background theme and the colour of each lane (1 to 8). <em>Always flash RED on new lap</em> makes every lane flash red instead of its own colour. <strong>Reset Defaults</strong> restores the lane colours.</p>
+<h3>Apply</h3>
+<div class="figure-card"><img src="assets/images/06-settings-apply.png" alt="Apply settings"><div class="figure-caption">Press this button to confirm all changes.</div></div>
+<p>Settings are saved on the PC and reloaded at the next launch. Settings are locked while a race is in progress and become editable again after STOP or CLEAR.</p>
+      </section>
+      <section id="race" class="doc-section">
+        <h2>3. Run the race</h2>
+<p>Go to the <strong>Race</strong> tab. Each lane has a panel; the header shows the time (or laps) remaining and the race status.</p>
+<div class="figure-card"><img src="assets/images/07a-race-ready.png" alt="Race tab ready"><div class="figure-caption">Ready to start: status STOPPED, all counters at zero. Screenshots show the application with simulated demonstration data.</div></div>
+<h3>How to read the screen</h3>
+<ul><li><strong>Lane panel</strong>, top row: lane number in the lane colour, position (1st, 2nd&hellip;) and <strong>LAST</strong>, the last lap time.</li>
+<li>Second row: <strong>LAPS</strong> (lap count, with small arrows to correct it by hand), <strong>Best</strong> and <strong>2nd</strong> (best and second-best lap).</li>
+<li>Bottom: <strong>LAST 6</strong>, the last six laps.</li>
+<li>The panel border flashes at every new lap. Ranking is by laps (more is better) and then by race time.</li>
+<li><strong>Header</strong>: <em>TIME REMAINING</em> (or <em>LAPS REMAINING</em> in a lap-limit race), status (STOPPED / RUNNING / PAUSED), <em>ELAPSED TIME</em> and the race duration (or target laps).</li></ul>
+<div class="step"><h3>Step 1 &ndash; Press START</h3><p>If the Race tab still shows data from a previous race, the application asks <em>Starting a new race will overwrite the current race data. Continue?</em>. When you start, the application clears the master and sends it the race settings. With the countdown enabled, the START button turns red and counts <strong>3, 2, 1</strong>, then turns green and shows <strong>GO!</strong>.</p><div class="figure-card"><img src="assets/images/07b-race-countdown.png" alt="Countdown"><div class="figure-caption">Countdown in progress on the START button.</div></div></div>
+<div class="step"><h3>Step 2 &ndash; Follow the race</h3><p>Every time a car crosses the line the lane panel updates. The status is <strong>RUNNING</strong>; START and CLEAR are disabled, PAUSE and STOP are available.</p><div class="figure-card"><img src="assets/images/07c-race-running.png" alt="Race running"><div class="figure-caption">Race running, laps and times updating.</div></div></div>
+<div class="step"><h3>Step 3 &ndash; Pause and resume (optional)</h3><p>Press <strong>PAUSE</strong> to pause: the status becomes <strong>PAUSED</strong> and the START button turns into RESUME. Press it to continue (a countdown is shown again if enabled, ending with <strong>RESUME!</strong>).</p><div class="figure-card"><img src="assets/images/07d-race-paused.png" alt="Race paused"><div class="figure-caption">Race paused.</div></div></div>
+<div class="step"><h3>Step 4 &ndash; End the race</h3><p>In a <strong>time-limit</strong> race the race stops by itself when the time runs out; in a <strong>lap-limit</strong> race it stops when the target is reached (by the first competitor, or by all, according to your setting). To end it by hand, <strong>pause first</strong> and then press <strong>STOP</strong>: while a race is running, STOP is refused with the message <em>Please PAUSE the race before stopping it</em>.</p><div class="figure-card"><img src="assets/images/07e-race-stopped.png" alt="Race stopped"><div class="figure-caption">Race stopped: START and CLEAR are available again.</div></div></div>
+<p>Example of a finished lap-limit race (5 laps):</p>
+<div class="figure-card"><img src="assets/images/07f-race-laps-finished.png" alt="Lap race finished"><div class="figure-caption">Lap-limit race finished: LAPS REMAINING 0, race laps 5.</div></div>
+<h3>Correct a missed or double lap</h3>
+<p>Use the small <strong>up/down arrows</strong> under LAPS in the lane panel to add or remove one lap. The correction stays applied on top of the count reported by the hardware and is written in the race log.</p>
+      </section>
+      <section id="after" class="doc-section">
+        <h2>4. After the race</h2>
+<ul>
+<li><strong>CLEAR</strong> (available when stopped) asks for confirmation (<em>Are you sure you want to clear all race data?</em>) and then resets the screen and the master for a new race, and unlocks the settings.</li>
+<li>For every race the application writes a result file <code>race_NNN_date_time.txt</code> in the <code>Race</code> folder next to the executable.</li>
+<li>The <a href="help.html#logs">Terminal &amp; Log</a> tab and the files in the <code>logs</code> folder keep the full event history.</li></ul>
+      </section>
+
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="footer-logo">
+        <div class="footer-text">
+          Tutti i diritti riservati &copy; <strong>Galileo Engineering s.r.l.</strong> - Via Cavallotti 16 - 42122 Reggio Emilia - Italy<br>
+          BART - Bluetooth Advanced Race Timer - Software Documentation
+        </div>
+      </div>
+      <div class="footer-right">Bluetooth&reg; is a registered trademark of Bluetooth SIG, Inc.</div>
+    </div>
+  </footer>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

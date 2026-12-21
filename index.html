@@ -20,7 +20,7 @@
         </div>
       </a>
     </div>
-    <nav class="top-nav" aria-label="Site pages"><a href="index.html" class="active" aria-current="page">Overview</a><a href="getting-started.html">Getting Started</a><a href="race.html">Race</a><a href="settings.html">Settings</a><a href="configuration.html">Configuration</a><a href="terminal.html">Terminal & Troubleshooting</a><a href="downloads.html">Downloads</a></nav>
+    <nav class="top-nav" aria-label="Site pages"><a href="index.html" class="active" aria-current="page">Home</a><a href="use.html">Using BART</a><a href="units.html">Setting up units</a><a href="help.html">Help & Releases</a></nav>
     <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       <span>Menu</span>
@@ -35,47 +35,41 @@
       </div>
       <div class="sidebar-pages">
         <div class="sidebar-section-title">Pages</div>
-        <ul class="sidebar-menu"><li><a href="index.html" class="active">Overview</a></li><li><a href="getting-started.html">Getting Started</a></li><li><a href="race.html">Race</a></li><li><a href="settings.html">Settings</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="terminal.html">Terminal & Troubleshooting</a></li><li><a href="downloads.html">Downloads</a></li></ul>
+        <ul class="sidebar-menu"><li><a href="index.html" class="active">Home</a></li><li><a href="use.html">Using BART</a></li><li><a href="units.html">Setting up units</a></li><li><a href="help.html">Help & Releases</a></li></ul>
       </div>
       <div class="sidebar-section-title">On this page</div>
-      <ul class="sidebar-menu sidebar-toc"><li><a href="#about">What is BART</a></li><li><a href="#features">Main features</a></li><li><a href="#how">How it works</a></li><li><a href="#next">Where to go next</a></li></ul>
+      <ul class="sidebar-menu sidebar-toc"><li><a href="#download">Download</a></li><li><a href="#quick">Quick start</a></li><li><a href="#what">What it does</a></li></ul>
     </aside>
     <main class="content">
       <div class="doc-hero">
         <h1>BART Race Timer</h1>
-        <p class="lead">Desktop software for slot-car race timing over Bluetooth Low Energy.</p>
+        <p class="lead">Windows software to run slot-car races with the BART timing hardware, over Bluetooth Low Energy.</p>
       </div>
-      <section id="about" class="doc-section">
-        <h2>What is BART</h2>
-<p><strong>BART</strong> (<em>Bluetooth Advanced Race Timer</em>) is the Windows application that displays and controls a race measured by the BART timing hardware. It connects to the BART master unit over Bluetooth Low Energy (BLE) and shows laps, lap times, best laps and rankings for up to 8 lanes in real time.</p>
-<div class="figure-card"><img src="assets/images/race-running.png" alt="BART Race tab"><div class="figure-caption">Figure 1 - Race tab during a time-limited race with four lanes. Screenshots show the application with simulated demonstration data.</div></div>
+      <section id="download" class="doc-section">
+        <h2>Download</h2>
+<div class="download-grid"><div class="download-card"><h4>BART Race Timer for Windows</h4><p>Single executable, no installation needed. Version 1.4.3.</p><a href="https://github.com/GalileoEngineering/ge-bart-docs/releases/latest/download/BART_Race_Timer.exe" class="download-btn">Download (latest version)</a></div></div>
+<p><strong>You need:</strong> a Windows PC with Bluetooth Low Energy (built-in or USB adapter) and a powered BART master unit, whose Bluetooth name starts with <code>BART_</code>.</p>
+<p><strong>First launch:</strong> save <code>BART_Race_Timer.exe</code> in a folder of your choice (for example <code>C:\BART</code>) and double-click it. The application creates a <code>logs</code> folder and a <code>Race</code> folder next to the executable, with the session logs and the race results. Windows may show a SmartScreen warning the first time: choose <em>More info</em> and then <em>Run anyway</em>.</p>
+<p>Release notes: <a href="help.html#releases">Help &amp; Releases</a>.</p>
       </section>
-      <section id="features" class="doc-section">
-        <h2>Main features</h2>
+      <section id="quick" class="doc-section">
+        <h2>Quick start</h2>
+<ol>
+<li><strong>Connect.</strong> Choose <em>Bluetooth &rarr; Connect&hellip;</em> and select your <code>BART_&hellip;</code> master.</li>
+<li><strong>Set up the race.</strong> In <em>Settings</em> choose time or lap limit, enable the connected units, press <em>APPLY SETTINGS</em>.</li>
+<li><strong>Race.</strong> In the <em>Race</em> tab press <em>START</em>.</li></ol>
+<p>Every step, with screenshots of each screen, is described in <a href="use.html">Using BART</a>.</p>
+<div class="figure-card"><img src="assets/images/07c-race-running.png" alt="BART Race tab"><div class="figure-caption">The Race tab during a race. Screenshots show the application with simulated demonstration data.</div></div>
+      </section>
+      <section id="what" class="doc-section">
+        <h2>What it does</h2>
 <ul>
-<li><strong>Up to 8 lanes</strong>: one master unit and up to three slave units, each with 2 or 4 lanes.</li>
-<li><strong>Live race view</strong>: lap count, last lap, best and second-best lap, last 6 laps and position for every lane.</li>
-<li><strong>Two race modes</strong>: time limit, or lap limit (finish when the first competitor, or all competitors, complete the target).</li>
-<li><strong>Race control</strong>: START, PAUSE, STOP and CLEAR from the application, with optional start countdown and sound effects.</li>
-<li><strong>Rules and options</strong>: minimum valid lap time and ignore the first lap (rolling start).</li>
-<li><strong>Appearance</strong>: lane colours, background theme and custom sound files.</li>
-<li><strong>Device configuration</strong>: set mode, device ID, number of lanes and BLE name of a BART unit from the application.</li>
-<li><strong>Terminal and log</strong>: raw BLE traffic and system events, with automatic session log files.</li>
-</ul>
-      </section>
-      <section id="how" class="doc-section">
-        <h2>How it works</h2>
-<p>The BART units detect each car crossing and send lap packets over BLE using the Nordic UART Service. The application decodes the packets and updates the display. Race commands (start, pause, stop, clear) are sent back to the master unit.</p>
-<p>Only one BLE connection to the master is active at a time. Slave units communicate with the master and appear in the application as status indicators.</p>
-      </section>
-      <section id="next" class="doc-section">
-        <h2>Where to go next</h2>
-<ul>
-<li><a href="getting-started.html">Getting Started</a>: install and connect to a BART master.</li>
-<li><a href="race.html">Race</a>: run a race.</li>
-<li><a href="settings.html">Settings</a> and <a href="configuration.html">Configuration</a>.</li>
-<li><a href="downloads.html">Downloads</a>: latest installer and release notes.</li>
-</ul>
+<li>Live lap times, best laps, positions and lap counts for up to <strong>8 lanes</strong>.</li>
+<li>Race by <strong>time</strong> or by <strong>laps</strong>, with start countdown and sound effects.</li>
+<li>Start, pause, stop and clear from the PC.</li>
+<li>Lane colours, themes and custom sounds.</li>
+<li>Configuration of the BART units (master/slave, lanes, name).</li>
+<li>Event log, raw Bluetooth traffic and a result file for every race.</li></ul>
       </section>
 
     </main>

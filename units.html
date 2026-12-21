@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setting up units - BART Race Timer - Galileo Engineering</title>
+  <meta name="description" content="BART Race Timer software documentation: installation, race control, settings, device configuration and downloads.">
+  <link rel="icon" href="assets/images/app_icon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="top-navbar">
+    <div class="brand-group">
+      <a href="index.html">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="brand-logo">
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-title">Galileo Engineering</div>
+          <div class="brand-subtitle">BART Race Timer Documentation</div>
+        </div>
+      </a>
+    </div>
+    <nav class="top-nav" aria-label="Site pages"><a href="index.html">Home</a><a href="use.html">Using BART</a><a href="units.html" class="active" aria-current="page">Setting up units</a><a href="help.html">Help & Releases</a></nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>Menu</span>
+    </button>
+  </header>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="docs-container">
+    <aside class="sidebar" id="docSidebar">
+      <div class="sidebar-mobile-header">
+        <span class="sidebar-mobile-title">Documentation Menu</span>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="sidebar-pages">
+        <div class="sidebar-section-title">Pages</div>
+        <ul class="sidebar-menu"><li><a href="index.html">Home</a></li><li><a href="use.html">Using BART</a></li><li><a href="units.html" class="active">Setting up units</a></li><li><a href="help.html">Help & Releases</a></li></ul>
+      </div>
+      <div class="sidebar-section-title">On this page</div>
+      <ul class="sidebar-menu sidebar-toc"><li><a href="#when">When you need this</a></li><li><a href="#steps">Procedure</a></li><li><a href="#fields">Parameters</a></li><li><a href="#after">After configuring</a></li></ul>
+    </aside>
+    <main class="content">
+      <div class="doc-hero">
+        <h1>Setting up units</h1>
+        <p class="lead">Configure the BART units: master or slave, lanes and name. Normally done once, at installation.</p>
+      </div>
+      <section id="when" class="doc-section">
+        <h2>When you need this</h2>
+<p>Use the <strong>Configuration</strong> tab to change the stored parameters of a BART unit, for example to make a unit a slave, change its number of lanes or rename it. A normal race does not need it.</p>
+<p>The tab is dimmed until you connect a configuration device:</p>
+<div class="figure-card"><img src="assets/images/08a-config-start.png" alt="Configuration tab"><div class="figure-caption">Configuration tab before connecting: the form is greyed out. Screenshots show the application with simulated demonstration data.</div></div>
+      </section>
+      <section id="steps" class="doc-section">
+        <h2>Procedure</h2>
+<div class="step"><h3>Step 1 &ndash; Put the unit in configuration mode</h3><p>The unit to configure must advertise the Bluetooth name <code>BART_CONFIG</code> or <code>CONFIG_MODE</code>. Power it in configuration mode as described in the hardware manual.</p></div>
+<div class="step"><h3>Step 2 &ndash; Find the unit</h3><p>Press <strong>Connect Config Device</strong>. The <strong>Connect Configuration Device</strong> scanner opens and lists only configuration devices.</p><div class="figure-card"><img src="assets/images/08b-config-scan.png" alt="Configuration scanner"><div class="figure-caption">The scanner shows only configuration devices.</div></div><p>If it is not listed, tick <strong>Show all BLE devices</strong> and scan again.</p><div class="figure-card"><img src="assets/images/08c-config-scan-all.png" alt="Configuration scanner, all devices"><div class="figure-caption">All Bluetooth devices in range.</div></div></div>
+<div class="step"><h3>Step 3 &ndash; Connect and read</h3><p>Select the device and press <strong>Connect</strong>. When connected, the badge changes from <em>Disconnected</em> to <em>Connected</em>. Press <strong>Read Device</strong> to load the current values of the unit into the form.</p></div>
+<div class="step"><h3>Step 4 &ndash; Change the values</h3><p>Edit the fields you need (see below). The changes are only staged in the form.</p></div>
+<div class="step"><h3>Step 5 &ndash; Apply</h3><p>Press <strong>APPLY CHANGES</strong>. The application sends the changes to the unit as configuration packets, and the unit saves each accepted change directly to its flash memory. The acknowledgements appear in the <a href="help.html#logs">Terminal &amp; Log</a> tab.</p></div>
+      </section>
+      <section id="fields" class="doc-section">
+        <h2>Parameters</h2>
+<table class="data-table"><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody>
+<tr><td>Mode</td><td><strong>Master</strong> or <strong>Slave</strong>. A race system has one master and up to three slaves.</td></tr>
+<tr><td>Device ID</td><td>Identifier of the unit in the system.</td></tr>
+<tr><td>Lanes</td><td>Number of lanes of the unit: 2 or 4.</td></tr>
+<tr><td>BLE Name</td><td>Bluetooth name of the unit. It always starts with <code>BART_</code> (shown fixed); you type only the rest. The full name is at most 14 characters.</td></tr>
+<tr><td>Target Master</td><td>For slaves: name of the master the slave connects to (up to 15 characters). Press <strong>Search</strong> to choose it from the devices found by a scan.</td></tr></tbody></table>
+      </section>
+      <section id="after" class="doc-section">
+        <h2>After configuring</h2>
+<ol><li>Restart the unit in normal mode.</li>
+<li>Connect to the master as described in <a href="use.html#connect">Using BART</a>.</li>
+<li>In <strong>Settings &rarr; Lane configuration</strong> enable the unit and choose its number of lanes (it must match the Lanes value set here), then press <em>APPLY SETTINGS</em>.</li></ol>
+      </section>
+
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="footer-logo">
+        <div class="footer-text">
+          Tutti i diritti riservati &copy; <strong>Galileo Engineering s.r.l.</strong> - Via Cavallotti 16 - 42122 Reggio Emilia - Italy<br>
+          BART - Bluetooth Advanced Race Timer - Software Documentation
+        </div>
+      </div>
+      <div class="footer-right">Bluetooth&reg; is a registered trademark of Bluetooth SIG, Inc.</div>
+    </div>
+  </footer>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

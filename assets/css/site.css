@@ -708,3 +708,8 @@ footer.site-footer {
   .brand-logo { height: 34px; }
   header.top-navbar { padding: 0 14px; }
 }
+
+/* Step-by-step blocks */
+.step { border-left: 4px solid var(--primary, #0f4c97); padding: 4px 0 4px 18px; margin: 28px 0; }
+.step h3 { margin-top: 0; }
+.figure-card img { width: auto; max-width: 100%; height: auto; display: block; margin: 0 auto; }
