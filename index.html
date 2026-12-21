@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BART Race Timer - BART Race Timer - Galileo Engineering</title>
+  <meta name="description" content="BART Race Timer software documentation: installation, race control, settings, device configuration and downloads.">
+  <link rel="icon" href="assets/images/app_icon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="top-navbar">
+    <div class="brand-group">
+      <a href="index.html">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="brand-logo">
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-title">Galileo Engineering</div>
+          <div class="brand-subtitle">BART Race Timer Documentation</div>
+        </div>
+      </a>
+    </div>
+    <nav class="top-nav" aria-label="Site pages"><a href="index.html" class="active" aria-current="page">Overview</a><a href="getting-started.html">Getting Started</a><a href="race.html">Race</a><a href="settings.html">Settings</a><a href="configuration.html">Configuration</a><a href="terminal.html">Terminal & Troubleshooting</a><a href="downloads.html">Downloads</a></nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>Menu</span>
+    </button>
+  </header>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="docs-container">
+    <aside class="sidebar" id="docSidebar">
+      <div class="sidebar-mobile-header">
+        <span class="sidebar-mobile-title">Documentation Menu</span>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="sidebar-pages">
+        <div class="sidebar-section-title">Pages</div>
+        <ul class="sidebar-menu"><li><a href="index.html" class="active">Overview</a></li><li><a href="getting-started.html">Getting Started</a></li><li><a href="race.html">Race</a></li><li><a href="settings.html">Settings</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="terminal.html">Terminal & Troubleshooting</a></li><li><a href="downloads.html">Downloads</a></li></ul>
+      </div>
+      <div class="sidebar-section-title">On this page</div>
+      <ul class="sidebar-menu sidebar-toc"><li><a href="#about">What is BART</a></li><li><a href="#features">Main features</a></li><li><a href="#how">How it works</a></li><li><a href="#next">Where to go next</a></li></ul>
+    </aside>
+    <main class="content">
+      <div class="doc-hero">
+        <h1>BART Race Timer</h1>
+        <p class="lead">Desktop software for slot-car race timing over Bluetooth Low Energy.</p>
+      </div>
+      <section id="about" class="doc-section">
+        <h2>What is BART</h2>
+<p><strong>BART</strong> (<em>Bluetooth Advanced Race Timer</em>) is the Windows application that displays and controls a race measured by the BART timing hardware. It connects to the BART master unit over Bluetooth Low Energy (BLE) and shows laps, lap times, best laps and rankings for up to 8 lanes in real time.</p>
+<div class="figure-card"><img src="assets/images/race-running.png" alt="BART Race tab"><div class="figure-caption">Figure 1 - Race tab during a time-limited race with four lanes. Screenshots show the application with simulated demonstration data.</div></div>
+      </section>
+      <section id="features" class="doc-section">
+        <h2>Main features</h2>
+<ul>
+<li><strong>Up to 8 lanes</strong>: one master unit and up to three slave units, each with 2 or 4 lanes.</li>
+<li><strong>Live race view</strong>: lap count, last lap, best and second-best lap, last 6 laps and position for every lane.</li>
+<li><strong>Two race modes</strong>: time limit, or lap limit (finish when the first competitor, or all competitors, complete the target).</li>
+<li><strong>Race control</strong>: START, PAUSE, STOP and CLEAR from the application, with optional start countdown and sound effects.</li>
+<li><strong>Rules and options</strong>: minimum valid lap time and ignore the first lap (rolling start).</li>
+<li><strong>Appearance</strong>: lane colours, background theme and custom sound files.</li>
+<li><strong>Device configuration</strong>: set mode, device ID, number of lanes and BLE name of a BART unit from the application.</li>
+<li><strong>Terminal and log</strong>: raw BLE traffic and system events, with automatic session log files.</li>
+</ul>
+      </section>
+      <section id="how" class="doc-section">
+        <h2>How it works</h2>
+<p>The BART units detect each car crossing and send lap packets over BLE using the Nordic UART Service. The application decodes the packets and updates the display. Race commands (start, pause, stop, clear) are sent back to the master unit.</p>
+<p>Only one BLE connection to the master is active at a time. Slave units communicate with the master and appear in the application as status indicators.</p>
+      </section>
+      <section id="next" class="doc-section">
+        <h2>Where to go next</h2>
+<ul>
+<li><a href="getting-started.html">Getting Started</a>: install and connect to a BART master.</li>
+<li><a href="race.html">Race</a>: run a race.</li>
+<li><a href="settings.html">Settings</a> and <a href="configuration.html">Configuration</a>.</li>
+<li><a href="downloads.html">Downloads</a>: latest installer and release notes.</li>
+</ul>
+      </section>
+
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="footer-logo">
+        <div class="footer-text">
+          Tutti i diritti riservati &copy; <strong>Galileo Engineering s.r.l.</strong> - Via Cavallotti 16 - 42122 Reggio Emilia - Italy<br>
+          BART - Bluetooth Advanced Race Timer - Software Documentation
+        </div>
+      </div>
+      <div class="footer-right">Bluetooth&reg; is a registered trademark of Bluetooth SIG, Inc.</div>
+    </div>
+  </footer>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
