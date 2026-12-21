@@ -713,3 +713,12 @@ footer.site-footer {
 .step { border-left: 4px solid var(--primary, #0f4c97); padding: 4px 0 4px 18px; margin: 28px 0; }
 .step h3 { margin-top: 0; }
 .figure-card img { width: auto; max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+/* Logo strip */
+.brand-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin: 8px 0 28px; }
+.brand-strip .bart-logo { height: 120px; width: auto; }
+.brand-strip .partner { display: flex; align-items: center; justify-content: center; height: 84px; padding: 10px 22px; border-radius: 12px; }
+.brand-strip .partner img { height: 100%; width: auto; }
+.brand-strip .partner.light { background: #ffffff; border: 1px solid #d9e0ea; }
+.brand-strip .partner.dark { background: #2b2b2b; }
+.brand-strip .skate { height: 44px; width: auto; margin-left: auto; }
