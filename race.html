@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Race - BART Race Timer - Galileo Engineering</title>
+  <meta name="description" content="BART Race Timer software documentation: installation, race control, settings, device configuration and downloads.">
+  <link rel="icon" href="assets/images/app_icon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="top-navbar">
+    <div class="brand-group">
+      <a href="index.html">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="brand-logo">
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-title">Galileo Engineering</div>
+          <div class="brand-subtitle">BART Race Timer Documentation</div>
+        </div>
+      </a>
+    </div>
+    <nav class="top-nav" aria-label="Site pages"><a href="index.html">Overview</a><a href="getting-started.html">Getting Started</a><a href="race.html" class="active" aria-current="page">Race</a><a href="settings.html">Settings</a><a href="configuration.html">Configuration</a><a href="terminal.html">Terminal & Troubleshooting</a><a href="downloads.html">Downloads</a></nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>Menu</span>
+    </button>
+  </header>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="docs-container">
+    <aside class="sidebar" id="docSidebar">
+      <div class="sidebar-mobile-header">
+        <span class="sidebar-mobile-title">Documentation Menu</span>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="sidebar-pages">
+        <div class="sidebar-section-title">Pages</div>
+        <ul class="sidebar-menu"><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting Started</a></li><li><a href="race.html" class="active">Race</a></li><li><a href="settings.html">Settings</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="terminal.html">Terminal & Troubleshooting</a></li><li><a href="downloads.html">Downloads</a></li></ul>
+      </div>
+      <div class="sidebar-section-title">On this page</div>
+      <ul class="sidebar-menu sidebar-toc"><li><a href="#view">Race display</a></li><li><a href="#controls">Race controls</a></li><li><a href="#modes">Race modes</a></li><li><a href="#manual">Manual lap correction</a></li></ul>
+    </aside>
+    <main class="content">
+      <div class="doc-hero">
+        <h1>Race</h1>
+        <p class="lead">Run and monitor a race.</p>
+      </div>
+      <section id="view" class="doc-section">
+        <h2>Race display</h2>
+<p>The Race tab shows one panel per lane (up to 8, in a 2&times;4 grid). Each panel shows:</p>
+<ul><li>lane number (in the lane colour) and current position;</li>
+<li><strong>LAST</strong>: last lap time;</li>
+<li><strong>LAPS</strong>: lap count;</li>
+<li><strong>Best</strong> and <strong>2nd</strong>: best and second-best lap;</li>
+<li><strong>LAST 6</strong>: the six most recent laps.</li></ul>
+<p>The panel flashes at every new lap. Positions are ranked by laps (descending) and then by race time (ascending). The header shows the remaining time (or laps), the race status (STOPPED, RUNNING, PAUSED), the elapsed time and the race time.</p>
+<div class="figure-card"><img src="assets/images/race-running.png" alt="Race tab"><div class="figure-caption">Figure 1 - Race tab. Screenshots show the application with simulated demonstration data.</div></div>
+      </section>
+      <section id="controls" class="doc-section">
+        <h2>Race controls</h2>
+<table class="data-table"><thead><tr><th>Button</th><th>Action</th></tr></thead><tbody>
+<tr><td><strong>START</strong></td><td>Starts the race, or resumes it after a pause. If enabled in Settings, a 3-2-1 countdown with sound is shown first.</td></tr>
+<tr><td><strong>PAUSE</strong></td><td>Pauses the race.</td></tr>
+<tr><td><strong>STOP</strong></td><td>Stops the race.</td></tr>
+<tr><td><strong>CLEAR</strong></td><td>Clears race data. Available when the race is stopped.</td></tr></tbody></table>
+<p>The buttons are enabled according to the race state. The same commands can also be sent from the <a href="terminal.html">Terminal</a> tab.</p>
+      </section>
+      <section id="modes" class="doc-section">
+        <h2>Race modes</h2>
+<p>The mode is chosen in <a href="settings.html">Settings</a>.</p>
+<ul><li><strong>Time limit</strong>: the race ends automatically when the configured duration is reached.</li>
+<li><strong>Lap limit</strong>: the race ends when the target lap count is reached. You can choose whether the race ends when <em>one competitor</em> completes the target or when <em>all competitors</em> do; in the latter case each finisher is shown with the gap to the winner, and each result is frozen at the target lap.</li></ul>
+      </section>
+      <section id="manual" class="doc-section">
+        <h2>Manual lap correction</h2>
+<p>Each lane panel has small up and down arrows next to the lap count to add or remove a lap by hand (for example after a missed or double detection). Corrections stay applied on top of the lap number reported by the hardware and are recorded in the Terminal log.</p>
+      </section>
+
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="footer-logo">
+        <div class="footer-text">
+          Tutti i diritti riservati &copy; <strong>Galileo Engineering s.r.l.</strong> - Via Cavallotti 16 - 42122 Reggio Emilia - Italy<br>
+          BART - Bluetooth Advanced Race Timer - Software Documentation
+        </div>
+      </div>
+      <div class="footer-right">Bluetooth&reg; is a registered trademark of Bluetooth SIG, Inc.</div>
+    </div>
+  </footer>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

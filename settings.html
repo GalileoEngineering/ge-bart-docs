@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - BART Race Timer - Galileo Engineering</title>
+  <meta name="description" content="BART Race Timer software documentation: installation, race control, settings, device configuration and downloads.">
+  <link rel="icon" href="assets/images/app_icon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="top-navbar">
+    <div class="brand-group">
+      <a href="index.html">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="brand-logo">
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-title">Galileo Engineering</div>
+          <div class="brand-subtitle">BART Race Timer Documentation</div>
+        </div>
+      </a>
+    </div>
+    <nav class="top-nav" aria-label="Site pages"><a href="index.html">Overview</a><a href="getting-started.html">Getting Started</a><a href="race.html">Race</a><a href="settings.html" class="active" aria-current="page">Settings</a><a href="configuration.html">Configuration</a><a href="terminal.html">Terminal & Troubleshooting</a><a href="downloads.html">Downloads</a></nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>Menu</span>
+    </button>
+  </header>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="docs-container">
+    <aside class="sidebar" id="docSidebar">
+      <div class="sidebar-mobile-header">
+        <span class="sidebar-mobile-title">Documentation Menu</span>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="sidebar-pages">
+        <div class="sidebar-section-title">Pages</div>
+        <ul class="sidebar-menu"><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting Started</a></li><li><a href="race.html">Race</a></li><li><a href="settings.html" class="active">Settings</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="terminal.html">Terminal & Troubleshooting</a></li><li><a href="downloads.html">Downloads</a></li></ul>
+      </div>
+      <div class="sidebar-section-title">On this page</div>
+      <ul class="sidebar-menu sidebar-toc"><li><a href="#race">Race control</a></li><li><a href="#lanes">Lane configuration</a></li><li><a href="#rules">Rules & options</a></li><li><a href="#sounds">Custom sounds</a></li><li><a href="#appearance">Appearance</a></li></ul>
+    </aside>
+    <main class="content">
+      <div class="doc-hero">
+        <h1>Settings</h1>
+        <p class="lead">Race parameters, lanes, rules, sounds and appearance.</p>
+      </div>
+      <section id="race" class="doc-section">
+        <h2>Race control</h2>
+<p>Choose <strong>Time Limit</strong> (duration in hours, minutes and seconds) or <strong>Lap Limit</strong> (target laps from 1 to 5000, and the finish rule).</p>
+<div class="image-grid"><div class="figure-card"><img src="assets/images/settings.png" alt="Settings tab"><div class="figure-caption">Figure 1 - Settings tab, time-limit mode (full page). Screenshots show the application with simulated demonstration data.</div></div><div class="figure-card"><img src="assets/images/settings-laps.png" alt="Settings tab, lap limit"><div class="figure-caption">Figure 2 - Lap-limit mode.</div></div></div>
+<p>Changes take effect when you press <strong>APPLY SETTINGS</strong>.</p>
+      </section>
+      <section id="lanes" class="doc-section">
+        <h2>Lane configuration</h2>
+<p>Enable only the devices that are physically connected. For each device choose 2 or 4 lanes. The total cannot exceed <strong>8 lanes</strong>: if no lanes are free, reduce another device from 4 to 2 lanes or disable it. The connection status of each device is shown on the right.</p>
+      </section>
+      <section id="rules" class="doc-section">
+        <h2>Rules &amp; options</h2>
+<ul>
+<li><strong>Enable Sound Effects</strong>.</li>
+<li><strong>Enable Start / Resume Countdown</strong>.</li>
+<li><strong>Ignore First Lap (Rolling Start)</strong>: the first crossing is not counted for lap times and best lap.</li>
+<li><strong>Minimum Valid Lap Time</strong> (default 3000 ms): laps shorter than this are not counted as valid laps for best-lap purposes. Use <em>Disable</em> to turn the check off.</li></ul>
+      </section>
+      <section id="sounds" class="doc-section">
+        <h2>Custom sounds</h2>
+<p>Default sounds are provided for Countdown, Go, Stop, Lap, Best Lap and Best Overall. Use <strong>Choose File</strong> to select your own <code>.wav</code> file for any event (maximum duration 10 seconds), <strong>Default</strong> to restore one, or <strong>Restore All Defaults</strong>.</p>
+      </section>
+      <section id="appearance" class="doc-section">
+        <h2>Appearance</h2>
+<p>Select the background theme and the colour of each lane (1 to 8). The option <em>Always flash RED on new lap</em> makes every lane flash red instead of its own colour. <strong>Reset Defaults</strong> restores the lane colours.</p>
+      </section>
+
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="footer-logo">
+        <div class="footer-text">
+          Tutti i diritti riservati &copy; <strong>Galileo Engineering s.r.l.</strong> - Via Cavallotti 16 - 42122 Reggio Emilia - Italy<br>
+          BART - Bluetooth Advanced Race Timer - Software Documentation
+        </div>
+      </div>
+      <div class="footer-right">Bluetooth&reg; is a registered trademark of Bluetooth SIG, Inc.</div>
+    </div>
+  </footer>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

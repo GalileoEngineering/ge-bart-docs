@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started - BART Race Timer - Galileo Engineering</title>
+  <meta name="description" content="BART Race Timer software documentation: installation, race control, settings, device configuration and downloads.">
+  <link rel="icon" href="assets/images/app_icon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="top-navbar">
+    <div class="brand-group">
+      <a href="index.html">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="brand-logo">
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-title">Galileo Engineering</div>
+          <div class="brand-subtitle">BART Race Timer Documentation</div>
+        </div>
+      </a>
+    </div>
+    <nav class="top-nav" aria-label="Site pages"><a href="index.html">Overview</a><a href="getting-started.html" class="active" aria-current="page">Getting Started</a><a href="race.html">Race</a><a href="settings.html">Settings</a><a href="configuration.html">Configuration</a><a href="terminal.html">Terminal & Troubleshooting</a><a href="downloads.html">Downloads</a></nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>Menu</span>
+    </button>
+  </header>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="docs-container">
+    <aside class="sidebar" id="docSidebar">
+      <div class="sidebar-mobile-header">
+        <span class="sidebar-mobile-title">Documentation Menu</span>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="sidebar-pages">
+        <div class="sidebar-section-title">Pages</div>
+        <ul class="sidebar-menu"><li><a href="index.html">Overview</a></li><li><a href="getting-started.html" class="active">Getting Started</a></li><li><a href="race.html">Race</a></li><li><a href="settings.html">Settings</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="terminal.html">Terminal & Troubleshooting</a></li><li><a href="downloads.html">Downloads</a></li></ul>
+      </div>
+      <div class="sidebar-section-title">On this page</div>
+      <ul class="sidebar-menu sidebar-toc"><li><a href="#req">Requirements</a></li><li><a href="#install">Installation</a></li><li><a href="#connect">Connecting to the master</a></li><li><a href="#check">Quick start</a></li></ul>
+    </aside>
+    <main class="content">
+      <div class="doc-hero">
+        <h1>Getting Started</h1>
+        <p class="lead">Install the application and connect to a BART master unit.</p>
+      </div>
+      <section id="req" class="doc-section">
+        <h2>Requirements</h2>
+<ul>
+<li>Windows PC with Bluetooth Low Energy support (built-in or USB adapter).</li>
+<li>A powered BART master unit, advertising a BLE name that starts with <code>BART_</code>.</li>
+<li>For multi-device setups: slave units enabled and powered.</li>
+</ul>
+<p>BLE reliability depends on the Bluetooth adapter and its Windows driver. Only one active BLE connection is supported at a time.</p>
+      </section>
+      <section id="install" class="doc-section">
+        <h2>Installation</h2>
+<p>The application is distributed as a single Windows executable. Download it from the <a href="downloads.html">Downloads</a> page and run it: no installer or additional runtime is needed.</p>
+<div class="download-grid"><div class="download-card"><h4>BART Race Timer for Windows</h4><p>Standalone executable (latest version).</p><a href="https://github.com/GalileoEngineering/ge-bart-docs/releases/latest/download/BART_Race_Timer.exe" class="download-btn">Download (latest version)</a></div></div>
+<p>Log files are written to a <code>logs</code> folder next to the executable, one file per session.</p>
+      </section>
+      <section id="connect" class="doc-section">
+        <h2>Connecting to the master</h2>
+<ol>
+<li>Power on the BART master.</li>
+<li>Open the application and choose <strong>Bluetooth &rarr; Connect&hellip;</strong>.</li>
+<li>In the scanner, select the device named <code>BART_&hellip;</code> (devices are listed alphabetically; use <em>Show all BLE devices</em> if yours is not listed) and press <strong>Connect</strong>.</li>
+<li>The badge in the top-left corner shows the connection state. The three dots on the right show the state of slave units 1 to 3.</li>
+</ol>
+<p>Until a master is connected, the Race and Configuration tabs show a "not available" message. Use <strong>Bluetooth &rarr; Disconnect</strong> to close the connection.</p>
+      </section>
+      <section id="check" class="doc-section">
+        <h2>Quick start</h2>
+<ol>
+<li>Open <a href="settings.html">Settings</a>, choose the race mode and duration (or laps) and enable the connected devices and their lanes.</li>
+<li>Press <strong>APPLY SETTINGS</strong>.</li>
+<li>Go to the <a href="race.html">Race</a> tab and press <strong>START</strong>.</li>
+</ol>
+      </section>
+
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="footer-logo">
+        <div class="footer-text">
+          Tutti i diritti riservati &copy; <strong>Galileo Engineering s.r.l.</strong> - Via Cavallotti 16 - 42122 Reggio Emilia - Italy<br>
+          BART - Bluetooth Advanced Race Timer - Software Documentation
+        </div>
+      </div>
+      <div class="footer-right">Bluetooth&reg; is a registered trademark of Bluetooth SIG, Inc.</div>
+    </div>
+  </footer>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

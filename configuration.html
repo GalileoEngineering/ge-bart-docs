@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuration - BART Race Timer - Galileo Engineering</title>
+  <meta name="description" content="BART Race Timer software documentation: installation, race control, settings, device configuration and downloads.">
+  <link rel="icon" href="assets/images/app_icon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="top-navbar">
+    <div class="brand-group">
+      <a href="index.html">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="brand-logo">
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-title">Galileo Engineering</div>
+          <div class="brand-subtitle">BART Race Timer Documentation</div>
+        </div>
+      </a>
+    </div>
+    <nav class="top-nav" aria-label="Site pages"><a href="index.html">Overview</a><a href="getting-started.html">Getting Started</a><a href="race.html">Race</a><a href="settings.html">Settings</a><a href="configuration.html" class="active" aria-current="page">Configuration</a><a href="terminal.html">Terminal & Troubleshooting</a><a href="downloads.html">Downloads</a></nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>Menu</span>
+    </button>
+  </header>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="docs-container">
+    <aside class="sidebar" id="docSidebar">
+      <div class="sidebar-mobile-header">
+        <span class="sidebar-mobile-title">Documentation Menu</span>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="sidebar-pages">
+        <div class="sidebar-section-title">Pages</div>
+        <ul class="sidebar-menu"><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting Started</a></li><li><a href="race.html">Race</a></li><li><a href="settings.html">Settings</a></li><li><a href="configuration.html" class="active">Configuration</a></li><li><a href="terminal.html">Terminal & Troubleshooting</a></li><li><a href="downloads.html">Downloads</a></li></ul>
+      </div>
+      <div class="sidebar-section-title">On this page</div>
+      <ul class="sidebar-menu sidebar-toc"><li><a href="#when">When to use it</a></li><li><a href="#connect">Connecting</a></li><li><a href="#params">Parameters</a></li><li><a href="#apply">Applying changes</a></li></ul>
+    </aside>
+    <main class="content">
+      <div class="doc-hero">
+        <h1>Configuration</h1>
+        <p class="lead">Configure a BART unit: mode, device ID, lanes and BLE name.</p>
+      </div>
+      <section id="when" class="doc-section">
+        <h2>When to use it</h2>
+<p>The Configuration tab changes the stored parameters of a BART unit, for example to turn a unit into a slave or to change the number of lanes. It is normally needed only at installation time.</p>
+<div class="figure-card"><img src="assets/images/configuration.png" alt="Configuration tab"><div class="figure-caption">Figure 1 - Configuration tab. Screenshots show the application with simulated demonstration data.</div></div>
+      </section>
+      <section id="connect" class="doc-section">
+        <h2>Connecting</h2>
+<p>The unit to configure must be in configuration mode and advertise the name <code>BART_CONFIG</code> or <code>CONFIG_MODE</code>. Press <strong>Connect Config Device</strong>, choose it in the scanner, then press <strong>Read Device</strong> to load its current parameters.</p>
+      </section>
+      <section id="params" class="doc-section">
+        <h2>Parameters</h2>
+<table class="data-table"><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody>
+<tr><td>Mode</td><td>Master or Slave.</td></tr>
+<tr><td>Device ID</td><td>Identifier of the unit in the system.</td></tr>
+<tr><td>Lanes</td><td>2 or 4.</td></tr>
+<tr><td>BLE Name</td><td>Name advertised by the unit. It always starts with <code>BART_</code>; the full name is limited to 14 characters.</td></tr>
+<tr><td>Target Master</td><td>For slave units: name of the master to connect to. Use <strong>Search</strong> to pick it from the BLE scan.</td></tr></tbody></table>
+      </section>
+      <section id="apply" class="doc-section">
+        <h2>Applying changes</h2>
+<p>Changes are staged in the form and sent to the unit when you press <strong>APPLY CHANGES</strong>. The device saves each accepted change directly to its flash memory. Check the Terminal tab for the unit's acknowledgements.</p>
+      </section>
+
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="footer-logo">
+        <div class="footer-text">
+          Tutti i diritti riservati &copy; <strong>Galileo Engineering s.r.l.</strong> - Via Cavallotti 16 - 42122 Reggio Emilia - Italy<br>
+          BART - Bluetooth Advanced Race Timer - Software Documentation
+        </div>
+      </div>
+      <div class="footer-right">Bluetooth&reg; is a registered trademark of Bluetooth SIG, Inc.</div>
+    </div>
+  </footer>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
